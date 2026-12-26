@@ -1,0 +1,151 @@
+version: v0.4
+project:
+  name: >-
+    The maximal rim inequality for critical site percolation on periodic planar
+    triangulations, given plane geometry and percolation results
+  description: >-
+    Theorem 2.1 (FixedChart.maximal_inequality). Freeze the closed disk of radius
+    R + 3d. For each extension with finite clusters, sum the tagged weights on
+    each rim with the conjugate third-root phases. Add their squared magnitudes
+    over rims leaving the closed disk of radius 2R. Let M be the square root of
+    the maximum of this energy over those extensions. The maximum is attained.
+    For every real q > 0 the q-th root of the expectation of M to the power q
+    is bounded by a constant times the Euclidean norm of the face weights. The constant is uniform over centers, admissible edge bounds,
+    radii R at least one hundred times that bound d, and weights supported on
+    faces with barycenters strictly inside the disk of radius R/5. Inputs are vertex coverage, polygonal winding and
+    face facts, the spherical rim criterion, almost-sure rim facts, coning,
+    box and circuit bounds, ordered colors, alternating arms and Reimer's inequality.
+    The proof constructs the finite list of two-fan spheres, controls failure in a
+    collar and establishes the moment induction. The fixed chart and limiting laws
+    are treated separately in the accompanying library.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.PR, math-ph]
+  msc2020: [60K35, 82B43, 60J67, 30C62]
+sources:
+- title: "Every Periodic Planar Triangulation Admits a Fixed Linear Chart for Cardy's Formula in Fair Site Percolation"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25644995
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25644996
+  relationship: formalizes
+  note: >-
+    Preprint (2026). The concept DOI identifies the work. The comparison selects Theorem 2.1
+    of version 1, which has the version DOI 10.5281/zenodo.25644996.
+- title: "Bollobás–Riordan's (2010) Crossing Conjecture Holds Without Symmetry for Site Percolation on All Periodic Planar Triangulations"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25639801
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25639801
+  relationship: other
+  note: >-
+    Companion preprint I (2026). Lemmas 2.7, 2.8 and 2.10 and Proposition 2.14 give
+    RimCriterion, TypicalRims and ConeExistence. Theorem 2.13, Proposition 2.17
+    and Lemma 2.21 give AllScalesRSWStatement, AlternatingSimpleBound and
+    RectangleEquality. They are hypotheses of maximal_inequality.
+- title: "Proof of the Van den Berg–Kesten Conjecture"
+  authors: [David Reimer]
+  id: 10.1017/S0963548399004113
+  type: paper
+  location: https://doi.org/10.1017/S0963548399004113
+  relationship: other
+  note: "Combinatorics, Probability and Computing 9 (2000), pp. 27–32. ReimerInequality specializes the main theorem to events depending on finitely many fair colors. See I, Theorem 2.19."
+- title: "Graph Theory, third edition"
+  authors: [Reinhard Diestel]
+  id: "ISBN 978-3-540-26182-7"
+  type: book
+  location: https://webhomes.maths.ed.ac.uk/~v1ranick/papers/diestel1.pdf
+  relationship: other
+  note: "The third edition (2005), Theorem 4.1.1 and Proposition 4.2.6, supplies the Jordan separation and face facts used in Winding.Index and Block.FaceTheorem."
+- title: "Winding Numbers"
+  authors: [Jeff Erickson]
+  id: https://jeffe.cs.illinois.edu/teaching/comptop/2023/notes/02-winding-number.html
+  type: other
+  location: https://jeffe.cs.illinois.edu/teaching/comptop/2023/notes/02-winding-number.html
+  relationship: other
+  note: "Computational Topology (2023), Lecture 2, ray shooting and Alexander numbering. Winding.Index uses the clockwise-positive convention. The proof guide explains the specialization to face indices."
+- title: "Two Constants Govern Subsequential Bulk Transport in Critical Site Percolation on Any Periodic Planar Triangulation"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25639837
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25639837
+  relationship: background
+  note: "Companion preprint II (2026), Theorem 3.9. Used in the separate chart deduction."
+- title: "Site Percolation Needs No Symmetry for Universal Critical Exponents on Periodic Planar Triangulations"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25641133
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25641133
+  relationship: background
+  note: "Companion preprint III (2026). Used in the separate chart deduction, including the interpretation of the triangular reference limits."
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-papers/commit/da9b15ab8c9721efc19d9b9763e6ece65ddc7db7
+  relationship: builds-on
+  note: "PercolationRSW.Menger adapts the PaperLib proof of the finite graph separator theorem."
+- id: https://github.com/openai/math/commit/25d68c071b4859f800ddbe07a3d51f37830104d2
+  relationship: builds-on
+  note: "CriticalCharts.Cardy adapts the marked domain and crossing formula material for the chart deduction."
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: "A maximal inequality for weighted percolation rim fields given geometric and crossing results"
+  abstract: >-
+    At criticality a change of the exterior colors can alter the grouping of local
+    visits into rims. Theorem 2.1 controls the resulting maximum before averaging,
+    uniformly in scale and for every finite positive order. The proof uses the
+    explicit plane geometry, rim, crossing and disjoint occurrence hypotheses
+    described in the statement.
+status:
+  scope: >-
+    The comparison covers Theorem 2.1 with all positive real orders, including
+    attainment and the full exiting-rim sum. It takes the cited geometric,
+    rim and percolation facts as typed hypotheses. Theorem 1.1, Proposition 6.1
+    and the auxiliary lemmas remain in the library outside this comparison.
+    The interpretation of the triangular reference laws as the named continuum
+    laws is external.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: "Written with the help of AI."
+fidelity:
+  divergences: >-
+    The maximum is defined by finite partial sums. WholeMaximum proves that
+    an extension attains the complete rim sum. VertexCovered makes explicit
+    that every vertex of a triangulation lies on a triangle. The implementation
+    uses a deterministic partition by edge counts and a larger exceptional
+    event in a shell. The proof guide records the path and boundary conventions.
+review:
+  status: machine-checked
+  reviewers: []
+  notes: "Lean's kernel, nanoda and Comparator checked the selected proof."
+alignment:
+  namespace: FixedChart
+  statements:
+  - source: "Theorem 2.1, all positive finite orders of the maximal rim inequality given the listed geometric and percolation facts."
+    lean: FixedChart.maximal_inequality
+    module: RegistryChallenge
+    status: proved
