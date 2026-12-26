@@ -1,12 +1,12 @@
 <!-- LIVE-LINKS-START -->
 **Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
 
-Both main theorems are proved given the classical geometry results and companion preprints listed below. All inputs are theorem parameters. No custom axioms were added.
+Lean proves Theorem 2.1 and the triangular-reference formulation of Theorem 1.1 given the geometric and probabilistic inputs listed below. It proves that three families of test expectations converge to their triangular-lattice limits. Identifying these limits with the named continuum laws is outside Lean. The inputs are explicit theorem parameters. No custom axioms were added.
 
 | Check | What it tells the reader | Result |
 | --- | --- | --- |
-| Lean 4 | The kernel accepted the proofs of the six numbered results. | Passed |
-| nanoda | An independent kernel checked the exported proofs of the six numbered results. | Passed |
+| Lean 4 | The kernel accepted the six proofs in the formulations below. | Passed |
+| nanoda | An independent kernel checked the exported proofs of those formulations. | Passed |
 | Comparator | The proof of Theorem 2.1 matches its separate Lean statement. | Passed |
 
 Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_fixed_linear_chart_percolation_triangulations/
@@ -22,15 +22,15 @@ For a fixed local sample, changing faraway colors can change which visits of a c
 
 ## What is proved
 
-All six results are deductions from explicit hypotheses. The result names in the table are relative to `FixedChart`. The inputs below also use definitions from the companion libraries. Sections 3 and 4 provide the geometric and probabilistic steps in Theorem 2.1.
+The six formulations below are deductions from explicit hypotheses. The result names in the table are relative to `FixedChart`. The inputs below also use definitions from the companion libraries. Sections 3 and 4 provide the geometric and probabilistic steps in Theorem 2.1.
 
 | Paper | Lean declaration | Scope |
 | --- | --- | --- |
-| Theorem 1.1 | [fixed_chart](FixedChart/Paper.lean) | The stationary formula, positive determinant, zero microscopic excess, Cardy's formula and three separate limiting laws, given the geometric and probability inputs below and the scaling results of the three companions. |
+| Theorem 1.1 | [fixed_chart](FixedChart/Paper.lean) | The stationary formula, positive determinant, zero microscopic excess, Cardy's formula and convergence of three classes of test expectations to their triangular-lattice limits, given the geometric and probability inputs below and the scaling results of the three companions. |
 | Theorem 2.1 | [maximal_inequality](FixedChart/Estimates.lean) | All positive real orders under the disk, support and extension conditions above, given the geometric and probability inputs. The maximum of the whole exiting-rim sum is attained. |
-| Lemma 3.1 | [collar_cost](FixedChart/Excursions.lean) and [Collar.retained_cost](FixedChart/Chord.lean) | Measurability in the collar and the two-scale probability bound for both path conventions, given vertex coverage and the two crossing results of I. |
+| Lemma 3.1 | [collar_cost](FixedChart/Excursions.lean) and [Collar.retained_cost](FixedChart/Chord.lean) | Measurability in the collar and the two-scale probability bound for both path conventions when 0 < δ < h/200, h < 1/1000, d < δR/100 and δR is sufficiently large for the triangulation, given vertex coverage and the two crossing results of I. |
 | Lemma 3.2 | [explicit_fans](FixedChart/ExactFans.lean) and [two_fans](FixedChart/Excursions.lean) | First and last marks of an admissible partition, split triangles, a spherical cycle and exact directed-edge agreement, given the geometric and rim inputs. The constructed partition uses edge counts. The exclusions concern walks on the vertices of the disk. |
-| Lemma 4.1 | [excursion_count](FixedChart/ExactCount.lean) | A simultaneous count with an exponential tail depending on the center, radius and collar sample, given vertex coverage, RSW and Reimer's inequality. |
+| Lemma 4.1 | [excursion_count](FixedChart/ExactCount.lean) | A simultaneous count depending on the center, radius and collar sample, with a uniform exponential tail for sufficiently large R, given vertex coverage, RSW and Reimer's inequality. |
 | Proposition 6.1 | [mean_square_convergence](FixedChart/Estimates.lean) | Mean-square convergence for every positive cutoff and every compactly supported smooth real test on a common transport sequence, given the inputs of Theorem 2.1, infinite-volume Bessel and rigidity. |
 
 ## What is assumed
@@ -47,7 +47,7 @@ For Lemma 3.2 the vertex-induced convention allows edges with both endpoints in 
 
 The three marginal laws are characterized by convergence to the same test expectations as on the equilateral triangular lattice. Lean proves existence and transfer of those expectations. The identification of the triangular limits with chordal SLE(6), the continuum nonsimple loop process CLE(6) and continuum quad percolation is external, as in III. No joint limit is claimed. The library does not construct the continuum processes or reprove the cited percolation theorems in full.
 
-The [comparison statement](RegistryChallenge.lean) selects Theorem 2.1 only. Its open proof is intentional. [RegistrySolution](RegistrySolution.lean) imports the proof under the same name. The other five results are in the library and in the [claim map](CLAIM_MAP.tsv). The [audit](AUDIT.md) lists kernel dependencies for all six.
+The [comparison statement](RegistryChallenge.lean) selects Theorem 2.1 only. Its open proof is intentional. [RegistrySolution](RegistrySolution.lean) imports the proof under the same name. The other five formulations are in the library and in the [claim map](CLAIM_MAP.tsv). The [audit](AUDIT.md) lists kernel dependencies for all six.
 
 ## How to verify
 
