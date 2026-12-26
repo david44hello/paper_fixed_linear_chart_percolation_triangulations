@@ -1,0 +1,19 @@
+Fixed linear charts for critical site percolation
+Copyright (C) Dave Goel 2026–now. Apache License 2.0.
+
+PercolationRSW/Menger.lean adapts the finite simple-graph proof from
+Google DeepMind's formal-papers, PaperLib contributors, copyright 2026.
+https://github.com/google-deepmind/formal-papers/blob/da9b15ab8c9721efc19d9b9763e6ece65ddc7db7/PaperLib/Combinatorics/GraphMinor/RobertsonSeymour/Menger/SimpleGraph.lean
+Apache License 2.0. The file is arranged for the Lean module system
+and the namespace PercolationRSW.Menger.
+
+CriticalCharts/Cardy.lean adapts the Jordan quadrilateral,
+conformal parameter and beta-integral definitions and lemmas.
+Source authors: [OpenAI]
+https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Probability/Voronoi/CardyFormula.lean
+Apache License 2.0. The file uses Lean 4.37.1 modules and omits
+declarations specific to Voronoi percolation.
+
+The plane and sphere definitions, finite Bessel proof, critical charts,
+transport and related material are adapted from the companion work by
+Dave Goel. The guide identifies the mathematical sources and changes.
