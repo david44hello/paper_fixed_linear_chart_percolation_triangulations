@@ -1,0 +1,441 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\usepackage{tikz}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Every Periodic Planar Triangulation Admits a Fixed Linear Chart for Cardy's Formula in Fair Site Percolation},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\osc}{\mathcal M}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\Cardy}{\mathrm{Cardy}}
+
+\title[Fixed Linear Chart for Site Percolation]{Every Periodic Planar Triangulation Admits a Fixed Linear Chart for Cardy's Formula in Fair Site Percolation}
+\author{Dave Goel}
+\subjclass[2020]{Primary 60K35; Secondary 82B43, 60J67, 30C62}
+\keywords{site percolation, periodic planar triangulations, Cardy's formula, conformal invariance, scaling limits, maximal rim inequality}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25644996}{December 26, 2026, 02:15 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/VGXSN.GLHZX}{mathpreprints.org/VGXSN.GLHZX}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+For each doubly periodic planar triangulation, we prove that a single orientation-preserving real-linear change of coordinates gives Cardy's crossing formula in the scaling limit of independent fair site percolation. The chart is determined by stationary microscopic energies. In this chart the exploration interface, the loop collection and the quad-crossing configuration each converge in law along the full sequence of mesh sizes tending to zero. The new estimate controls the squared norm of a weighted orthogonal field on rims leaving a disk, even after maximizing over exterior colorings. We obtain bounds of every finite order. The proof represents a deep excursion of a rim, up to its exact directed edges in a smaller disk, using two fans on a sphere. Three-arm estimates control failure of this representation in a collar independent of the smaller disks used in a recursion. This eliminates the possible loss of energy on rare configurations in the previously known subsequential limits.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/VGXSN.GLHZX}{mathpreprints.org/VGXSN.GLHZX} and \href{https://github.com/david44hello/paper_fixed_linear_chart_percolation_triangulations/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 02:15 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25644996}{doi:10.5281/zenodo.25644996} (latest \href{https://doi.org/10.5281/zenodo.25644995}{25644995}) \textperiodcentered{} \href{https://github.com/david44hello/paper_fixed_linear_chart_percolation_triangulations/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{The single-chart problem}
+
+Let $T$ be a simple, locally finite, straight-line triangulation of the plane by nondegenerate triangles, invariant under translations by a rank-two lattice $\Lambda$ with finitely many face orbits. Independently color each vertex black or white with equal probabilities. Put $T_\eps=\eps T$ and $M_\mu(z)=z+\mu\bar z$ for $|\mu|<1$. Complex similarities after the change of coordinates are immaterial. This normalization specifies the complex-linear part of the change to be the identity.
+
+\begin{theorem}\label{thm:main}
+For each such $T$ there is a number $\mu_T$, $|\mu_T|<1$, for which the following limits hold as $\eps\downarrow0$ on $M_{\mu_T}(T_\eps)$.
+\begin{enumerate}
+\item In every bounded Jordan domain $D$ with four distinct counterclockwise boundary points $a,b,c,d$, the probability of a black crossing from $ab$ to $cd$ tends to Cardy's value. A crossing means that a polygonal black path has a subarc in $\overline D$ joining the two closed arcs.
+\item In a bounded Jordan domain with distinct boundary points $a,b$, prescribe black on the clockwise boundary arc from $a$ to $b$ and white on the complementary arc. The exploration interface from $a$ to $b$ converges in law, uniformly up to increasing reparameterization, to chordal $\mathrm{SLE}_6$.
+\item In the plane the collection of cluster-boundary loops converges in the Camia--Newman topology to the continuum nonsimple loop process $\mathrm{CLE}_6$, and the law in the Schramm--Smirnov quad-crossing space converges to the continuum percolation law.
+\end{enumerate}
+The chart is given by \eqref{eq:formula} below. No rotation or reflection symmetry is required.
+\end{theorem}
+
+For clarity, if a conformal map to the upper half-plane sends the four marks to $0,u,1,\infty$ in that order, Cardy's value is
+\[
+  \frac{\int_0^u [t(1-t)]^{-2/3}\,dt}
+       {\int_0^1 [t(1-t)]^{-2/3}\,dt}.
+\]
+We use the boundary approximations and scaling-limit conventions of \cite[Theorems 2.11 and 3.1]{III}. The assertions about the three random objects are marginal convergence statements.
+
+The embedding question goes back in particular to Beffara \cite{Bef}. His mesoscopic theorem \cite{Mes} concerns sequences of graphs assembled from pieces of the triangular lattice. Here the graph is fixed before rescaling. We build on the circuit-component fields introduced for Voronoi percolation in \cite{Vor} and the periodic results \cite{I,II,III}. The latter give, on any sequence of meshes tending to zero, a subsequence along which a suitable chart works. The obstacle is that charts from different subsequences could disagree, even if changing the mesh by any fixed factor produces a vanishing change in the chart.
+
+We prove that the minimum microscopic excess $c_T$ of \cite[Remark 2.15]{III} vanishes for every $T$. The key point is a maximal inequality (Theorem~\ref{thm:max}). For a weighted sum over an individual rim, both the choice of the contributing edges and the grouping of different visits can be affected by distant colors. We compare each visit with a rim on one of finitely many deterministic spherical graphs. An exceptional event of small probability would be insufficient by itself for an energy estimate. We locate it in an outer collar, so that on this event we can start again with independent, smaller-scale bounds. We need no conditional independence of the labels themselves.
+
+\section{Fields and local estimates}
+
+We give the inputs used below in some detail. We work at mesh one from here through the proof of Theorem~\ref{thm:max}. Let $d$ bound edge lengths and let $\Delta$ bound vertex degrees. Constants may depend on $T$. We use $B(x,r)$ for a Euclidean open disk.
+
+\subsection{Rims and coefficients}
+Draw the trivalent dual through triangle barycenters and primal edge midpoints. Its occupied edges cross primal edges of unlike colors. On a simple spherical triangulation these form disjoint simple circuits. The same holds on $T$ almost surely, with finite circuits, by \cite[Proposition 2.14]{I}. For each occupied circuit $L$, delete its vertices and edges from the dual as a topological graph. A label $\lambda$ is a pair $(L,C)$ where $C$ is a component of the remainder. This includes an open edge isolated between two vertices of $L$.
+
+Number the spokes at each face $t$ in counterclockwise cyclic order by $0,1,2$ and write $\omega=e^{2\pi i/3}$. When $t$ has both colors, the occupied circuit through $t$ misses one spoke, say $j$. The triangle is \emph{tagged} for $(L,C)$ where the interior of that spoke belongs to $C$. Set $Z_{t,\lambda}=\omega^j$ at that label and zero elsewhere. A monochromatic triangle gives only zeros. In particular each triangle contributes to at most one label. For a deterministic finitely supported array $w=(w_t)$ put
+\[
+ S_\lambda(w)=\sum_t w_t\overline{Z_{t,\lambda}},
+ \qquad \norm{w}_2^2=\sum_t |w_t|^2 .
+\]
+On any finite simple spherical triangulation with fair independent colors, \cite[Proposition 2.4]{I} gives
+\begin{equation}\label{eq:bessel}
+  \E\sum_\lambda |S_\lambda(w)|^2=\tfrac34\norm{w}_2^2 .
+\end{equation}
+Indeed the expected Hermitian inner products of the $Z_t$ are $(3/4)\mathbf 1_{t=u}$. We take $w=0$ off the original planar patch. Prescribing the colors of two added vertices thus gives an upper bound $3\norm{w}_2^2$ by positivity and the probability $1/4$ of the prescription.
+
+We use the following facts from \cite[Lemmas 2.7--2.9 and Proposition 2.14]{I}.
+\begin{enumerate}
+\item Except for isolated open edges, labels correspond to simple oriented monochromatic primal cycles $P$, called rims. Their tags are exactly the triangles to the right of the directed edges of $P$, with the missed spoke across that edge. Each directed edge belongs to at most one rim. The third vertices facing the rim across these edges all belong to one cluster of the opposite color. We write $S_P(w)$ for the corresponding weighted sum.
+\item A simple oriented black cycle on a sphere is a rim if its open right disk contains a white vertex and there is no black bypass there, meaning a path between distinct vertices of the cycle with its open part in that disk. In particular, take a maximal biconnected block of the black graph containing a cycle. The boundary of a face of this block containing a white vertex, oriented with that face on the right, is a rim. Indeed it is a simple cycle and a bypass would enlarge the block by an ear. Interchanging colors gives the same facts.
+\end{enumerate}
+
+\subsection{A local maximum}
+Fix $x\in\C$ and $R\ge 100d$. Let $w$ be supported on triangles with barycenters in $B(x,R/5)$. Freeze the colors of the vertices of $\overline B(x,R+3d)$ and set
+\begin{equation}\label{eq:max}
+ \osc(x,R,w)=
+  \sup_{\text{extensions}}\left(\sum_{P:\,P\not\subset\overline B(x,2R)}
+            |S_P(w)|^2\right)^{1/2}.
+\end{equation}
+Take extensions to $T$ with all monochromatic clusters finite. Every finite prescription has such an extension since the conditioning event has positive probability. The supremum is a function of the finite frozen sample. It takes a maximum over finitely many possible groupings and tags of the supported triangles. In particular it is measurable. Only the colors within the indicated disk are frozen, and we take expectations over their fair product law.
+
+The rim facts (see also \cite[Lemma 1.2]{II}) hold for \emph{every} such extension. An infinite wall would give an infinite connected bank of each color, since along consecutive wall edges the endpoints of either color coincide or are adjacent and vertex degrees are bounded. For a finite wall, prescribe the colors of its incident triangles. This event has positive probability, and the components obtained by deleting that wall depend only on the wall and the graph. Its rims and tags can therefore be read in a typical realization with this prescription. Connectivity of the opposite bank follows along the wall itself, with no need to use a typical exterior.
+
+\begin{theorem}[Maximal rim inequality]\label{thm:max}
+For every $0<p<\infty$ there is $C_p(T)<\infty$ such that
+\[
+ \left(\E \osc(x,R,w)^p\right)^{1/p}\le C_p(T)\norm{w}_2
+\]
+for all $x,R,w$ as above.
+\end{theorem}
+
+\subsection{Crossing estimates}
+We recall the probabilistic inputs from \cite[Theorem 2.13, Propositions 2.14 and 2.17, Theorem 2.19 and Lemma 2.21]{I}.
+\begin{enumerate}
+\item The probability of an arm of either color from radius $r$ to $s$ is at most $C(r/s)^c$ for $s\ge 2r$ and $r$ sufficiently large. A monochromatic circuit of a specified color in a fixed-ratio annulus has probability bounded below at large scales, by box crossings and positive association. The probability of $k$ vertex-disjoint crossings of one specified color of such an annulus is at most $(1-\eta)^k$ for some $\eta>0$, by the opposite-color circuit and the disjoint occurrence inequality.
+\item In a half-plane with center on its bounding line, the probability of three disjoint monochromatic arms across the half-annulus of radii $r,s$ is at most $C(r/s)^2$, uniformly in orientation, position and the three colors, for $s\ge 4r$ and $r$ sufficiently large. Alternating colors are covered directly by Proposition 2.17. The other orders follow by the ordered-color lemma in a topological rectangle.
+\end{enumerate}
+Here and below a path may be trimmed at its first and last edges. We detail the uniformity and color reduction for the second assertion. Bounded ratios cost only a change of constant. For boundary center $y$ and inward normal $n$, take a period $v$ within one covering radius $D_0$ of $y-2D_0 n$. The parallel half-plane through $v$ contains the given one, and $|y-v|\le3D_0$. Translate by $-v$. For $r\gg D_0+d$ and $s/r$ large, trim to radii $r'=2r$, $s'=s/2$ in this half-plane through zero.
+
+Cut the half-plane graph by generic semicircles with radii in $(1.1r',1.2r')$ and $(0.8s',0.9s')$, avoiding vertices and tangencies. Keep the edge portions in the resulting topological rectangle, with a fresh independent fair color at every cut point. Given three original disjoint arms, select witnesses before sampling these new colors. Trim each from its last inner cut before the first outer cut to that outer cut. The six distinct new endpoints match the three prescribed path colors with probability $2^{-6}$. Thus the original probability is bounded by $64$ times the sum of the augmented crossing probabilities over the eight ordered words. By \cite[Lemma 2.21]{I} each equals the probability for black, white, black in that order. All new cut points are leaves, so discarding the endpoints of such a triple and trimming to radii $2r'$ and $s'/2$ gives three actual alternating arms in their original order. Proposition 2.17 of \cite{I} now gives the asserted bound.
+
+\section{Replacing a rim excursion by a rim on a sphere}
+
+Take $R$ large. Fix, independently of the colors, a simple primal cycle near radius $R$ as in \cite[Lemma 2.10]{I}. Its closed disk $D$ obeys
+\[
+ B(x,R-2d)\subset D\subset B(x,R+2d).
+\]
+The cycle has $O_T(R)$ edges and length $O_T(R)$ by periodicity and the bounded width of its annular neighborhood. We call $\overline B(x,R/4)$ the core, so all edges and faces used by our weights are strictly in the core.
+
+Choose $0<h<10^{-3}$ and $0<\delta<h/200$. Impose the following two restrictions for each $a\in\partial D$.
+\begin{enumerate}
+\item[(i)] There are no three vertex-disjoint monochromatic paths of arbitrary colors in $D$ crossing from distance $10\delta R$ to $hR$ about $a$.
+\item[(ii)] The same exclusion holds from distance $10hR$ to $R/4$ about $a$.
+\end{enumerate}
+Here a crossing can be trimmed to vertices in the indicated annulus enlarged by $d$ at both ends, joining its two boundary strips of width $d$ on either side of the respective circles. We use only the absence of such trimmed witnesses.
+
+\begin{lemma}\label{lem:cost}
+For $R$ sufficiently large in terms of the two parameters, failure of (i) or (ii) is measurable in the collar
+\[
+ \mathcal A=\{v:R/3<|v-x|\le R+3d\}
+\]
+and has probability at most $C_T(\delta/h^2+h)$.
+\end{lemma}
+
+\begin{proof}
+For (i), take a mesh of $O(1/\delta)$ points on the circle of radius $R+3d$ such that each boundary point is within $2\delta R$ of a mesh point. The inward open half-plane at the tangent there contains $D$. A witness at any nearby boundary point thus gives three arms in this half-plane from radius $14\delta R$ to $hR/2$. We have taken $R$ large enough that $d<\delta R/100$. The half-plane bound and a union bound give $C_T\delta/h^2$. For (ii) the mesh spacing is $hR$, and the corresponding radii are $14hR$ and $R/8$, giving $C_T h$. All trimmed witnesses use only vertices of $\mathcal A$.
+\end{proof}
+
+Partition $\partial D$ into a deterministic cyclic list of $O_T(1/\delta)$ subarcs with endpoints at vertices and lengths at most $\delta R$, by cutting just before exceeding this length. For each ordered pair of distinct cut vertices, split the boundary into the two closed intervals between them. Attach a new vertex $H$ by a fan to every vertex of the first interval, a new vertex $W$ by a fan to the second, and complete the sphere with the two triangles on $HW$ at the cuts. The resulting graph is simple, including when one interval is a single edge. Both assignments of opposite colors to $H,W$ are allowed. This finite list of colored caps is chosen before the sample. On all retained triangles we keep the original cyclic numbering, including the starting spoke.
+
+\begin{lemma}[Two fans]\label{lem:fans}
+Assume (i) and (ii). Let $P$ be a rim leaving $\overline B(x,2R)$ in any extension as in \eqref{eq:max}. Cut $P$ at every visit to a boundary vertex of $D$. Let $\gamma$ be any of the resulting arcs through the core, with endpoints $a,b$ in that order. There is a cap in the list and a rim $P^*$ on its sphere whose directed edges meeting the core are exactly those of $\gamma$ meeting the core.
+\end{lemma}
+
+\begin{proof}
+We give the proof for a black rim. A rim meeting the core and leaving the larger disk visits at least two distinct boundary vertices, since removing a single point from a simple cycle leaves it connected. A boundary edge cannot meet the core. Thus $\gamma$ is simple, lies in the interior of $D$ except at its two distinct endpoints, and cuts off a closed disk $D_r$ on its right. Write $I$ for the boundary interval of $D$ in $D_r$, traversed from $a$ to $b$. Each white vertex facing a directed edge of $\gamma$ is connected by white vertices to the strict exterior of $D$. Indeed, all are in the same white cluster as a vertex facing a distant edge of $P$. This strict escape is the reason for asking that $P$ leave the larger disk.
+
+\smallskip
+\noindent\emph{Separation on the right.}
+There is no simple black path in $D_r$ joining two distinct points of $\gamma$ with open part disjoint from $\gamma$. Here and throughout, such paths have vertex endpoints and an open part off $\gamma$ excludes an edge of $\gamma$ itself.
+Otherwise the path and the intervening portion of $\gamma$ bound a Jordan disk in $D_r$ with completely black boundary. The triangle to the right of any edge of this portion lies on the inside of that boundary. Its third vertex is white, contradicting strict escape. This argument also applies if the path touches $I$ or one or both endpoints are $a,b$. To see the side assertion, the bounded Jordan disk is contained in $D_r$ since the exterior of $D_r$ is connected to infinity. Along the open edges of $\gamma$ its interior is therefore on the right.
+
+If $I$ had length at most $3\delta R$, both black subpaths from a core point of $\gamma$ to its ends and a white escape path from a facing vertex near that point, stopped on first reaching the boundary of $D$ (necessarily on $I$), would give the three arms forbidden by (i) about $a$. The two black arms are truncated before their common point, far beyond radius $hR$. Thus $I$ has length greater than $3\delta R$.
+
+Choose the first cut on $I$ starting at $a$ and the first starting at $b$, counting the starting vertex if already a cut. These are distinct. Take the cap with $H$ black, fanned over the complementary interval containing the left boundary of $\gamma$, and $W$ white, fanned over the middle of $I$. The neighbors of $H$ on $I$ lie in the two disjoint end intervals $J_a,J_b$ of lengths at most $\delta R$. Both $Ha$ and $Hb$ are present. See Figure~\ref{fig:fans}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth,line cap=round,line join=round]
+\definecolor{band}{RGB}{18,94,115}
+\definecolor{cut}{RGB}{173,73,28}
+\begin{scope}
+\fill[band!8] (-2,0)--(2,0)--(2,-1.25)--(-2,-1.25)--cycle;
+\draw[black!65] (-2,-1.25) rectangle (2,1.25);
+\fill[band!18] (0,0) circle (.55);
+\draw[band,densely dashed] (0,0) circle (.55);
+\draw[very thick] (-2,0)--(2,0);
+\draw[very thick,->] (.66,0)--(1.25,0);
+\node[above] at (1,.03) {$\gamma$};
+\node[above] at (0,.59) {core};
+\node[band] at (0,-.93) {$D_r$};
+\draw[cut,ultra thick] (-2,0)--(-2,-.48) (2,0)--(2,-.48);
+\node[right] at (-1.96,-.28) {$J_a$};
+\node[left] at (1.96,-.28) {$J_b$};
+\foreach \dir in {-1,1}{
+ \draw[black!45] (0,2.05)--(\dir*2,1.25);
+ \draw[black!45] (0,-2.05)--(\dir*2,-1.25);
+ \draw[black!45] (0,-2.05) .. controls (\dir*2.1,-2.02) and (\dir*2.75,-1.15) .. (\dir*2,-.48);
+ \draw[black!45] (0,2.05) .. controls (\dir*3.4,2.18) and (\dir*3.18,.18) .. (\dir*2,-.48);
+ \draw[thick] (0,2.05) .. controls (\dir*2.65,2.01) and (\dir*2.67,.5) .. (\dir*2,0);
+ \fill (\dir*2,0) circle (1.6pt);
+}
+\node[above right] at (-2,.02) {$a$};
+\node[above left] at (2,.02) {$b$};
+\fill (0,2.05) circle (2pt) node[above=1pt] {$H$};
+\draw[fill=white,thick] (0,-2.05) circle (2pt) node[below=1pt] {$W$};
+\end{scope}
+\begin{scope}[shift={(4.3,0)}]
+\fill[band!10] (0,.7)--(3.7,.7) .. controls (3.25,-1.45) and (1.2,-1.55) .. (0,-.7)--cycle;
+\draw[black!65] (0,-1.9)--(0,1.9);
+\draw[very thick,->] (0,.7)--(4.65,.7);
+\draw[cut,ultra thick] (0,.7)--(0,-.7);
+\draw[very thick] (3.7,.7) .. controls (3.25,-1.45) and (1.2,-1.55) .. (0,-.7);
+\draw[band,thick,dashed,->] (2.89,.41) .. controls (2,-.44) and (1.21,.25) .. (0,-.12);
+\draw[band,thick,fill=white] (2.89,.41) circle (1.9pt);
+\fill (0,.7) circle (1.6pt) node[above right] {$a$};
+\fill (0,-.7) circle (1.6pt) node[left=1pt] {$u'$};
+\fill (3.7,.7) circle (1.6pt) node[above] {$z$};
+\node[above] at (1.8,.75) {$\gamma[a,z]$};
+\node[below] at (2.13,-1.14) {last part of $\pi$};
+\node[band] at (1.78,-.47) {white escape};
+\node[left] at (0,1.56) {$\partial D$};
+\end{scope}
+\end{tikzpicture}
+\caption{The two fans and the landing argument, schematically. Left, the disk is drawn as a rectangle, with a few spokes shown and the exterior edge $HW$ omitted. Right, a black connection from $u'$ to $z$ forces a white escape from the right of the prefix through the short interval $I[a,u']$.}
+\label{fig:fans}
+\end{figure}
+
+\smallskip
+\noindent\emph{Where a connection can land.}
+Let $\pi$ be a simple black path in $D_r$ starting at $u\in J_a$ and stopped at its first contact $z$ with $\gamma$. A contact at the starting vertex gives the trivial path. We claim that
+\begin{equation}\label{eq:landing}
+   \gamma[a,z]\subset B(a,2hR)
+   \quad\text{and}\quad \pi\text{ misses the core}.
+\end{equation}
+The first assertion is immediate for $z=a$. Otherwise suppose the prefix reaches distance $2hR$. Replace the start of $\pi$ by its last visit $u'$ to the boundary segment $I[a,u]$. Here $u'\ne a$ by the first-contact requirement. The remaining path, the prefix and $I[a,u']$ form a simple Jordan curve. Indeed the remaining path avoids the segment after $u'$ and meets the prefix only at $z$, and the prefix meets the segment only at $a$. Its bounded disk again lies in $D_r$ and lies to the right of the prefix. The only vertices of its boundary which could be white lie on $I[a,u']$. Take an edge of the prefix at distance at least $2hR-2d$ from $a$. The facing white vertex at this edge must escape from the disk through that short boundary segment. The black path from $a$ along the prefix to $z$ and back to $u'$ is simple and reaches distance $2hR$. Its two ends give two disjoint black arms to radius $hR$. The escaping white path supplies the third, contradicting (i). Extra boundary contacts of the remaining path cause no difficulty because those vertices are black.
+
+Return to the original path $\pi$, including any discarded portion. Now $u$ and $z$ are both within $2hR$ of $a$. If $\pi$ met the core, its two ends would give two disjoint black arms to radius $R/4$. The tail of $\gamma$ from $z$ still visits the core and is disjoint from $\pi$ except at $z$. It gives a third black arm after trimming, contradicting (ii). This proves \eqref{eq:landing}. Starting instead in $J_b$ gives the identical conclusion for the suffix from $z$ to $b$, using the same right-hand disk. The two possible sets of landing vertices are disjoint in the order of $\gamma$, since one precedes all its core visits and the other follows all of them. This remains true when $a$ and $b$ are close in Euclidean distance.
+
+\smallskip
+\noindent\emph{The boundary of a block.}
+Let $K$ be the maximal biconnected black block containing the simple cycle $H a\,\gamma\, b H$, using $\gamma$ for the path from $a$ to $b$. Let $P^*$ bound the face of $K$ containing $W$, with the face on its right. This is a rim. The open edge $HW$ is disjoint from $K$ and leads into this face, so $H$ belongs to its boundary. By the fan order the open edge and $W$ lie in the open right disk of the displayed cycle. The cycle belongs to $K$, so this whole face lies in that disk and its boundary lies in the closed right disk. At $H$ the boundary $P^*$ follows the two extreme rays of $K$ about $HW$. Since the rays $Ha,Hb$ belong to $K$, the oriented rim $P^*$ leaves $H$ towards $u\in J_a$ and returns from $v\in J_b$. In fact the sector between $Ha$ and $Hb$ on that side contains only the spokes over $J_a,J_b$ and the edge $HW$, in the fan order. The part from $u$ to $v$ lies in $D_r$ since it lies in $D$ and the closed right side of the displayed cycle meets $D$ exactly in $D_r$.
+
+This part must meet $\gamma$. Otherwise, since $K-H$ is connected, it can be joined in $K-H$ to $\gamma$ by a path meeting each only at its endpoint. Up to its first contact with $\gamma$ this joining path stays in $D_r$, as $K-H$ has no vertices or edges outside $D$. From $u$ and $v$ we could then reach the same first contact, contrary to \eqref{eq:landing} and its suffix version. Thus there are first and last contacts, the first before and the last after the core visits of $\gamma$. Between them the path cannot depart from $\gamma$ and return by separation on the right. It traverses the common segment in the direction from $a$ to $b$. The two end pieces miss the core by \eqref{eq:landing}. This proves the claim, including the directions of all supported tags.
+\end{proof}
+
+\section{The second moment}
+
+We first establish the bound of Theorem~\ref{thm:max} for $p=2$.
+
+\begin{lemma}\label{lem:count}
+There is a nonnegative integer $N=N(x,R)$ depending only on the colors of $\mathcal A$, with $\Prob(N>n)\le C e^{-c n}$ uniformly for large $R$, that bounds the total number of core-visiting arcs in Lemma~\ref{lem:fans} for every extension. This count bound does not require (i) or (ii).
+\end{lemma}
+
+\begin{proof}
+For each color count the maximum number of vertex-disjoint paths in that color crossing between radii $R/2$ and $3R/4$. Use the induced graph in the closed annulus enlarged by $d$ at both ends and terminal sets in the two boundary strips of width $d$ on either side of the circles. Both maxima have uniform exponential tails by the fixed-ratio crossing bound. By the vertex form of Menger's theorem there is for each color a set of as many vertices meeting every such crossing, allowing deletion of terminals. Every arc counted has such a crossing. At most $\Delta$ arcs can use one of the cut vertices because each such occurrence has a distinct directed outgoing edge and the endpoints of the arcs are outside the annulus. Take $N$ to be $\Delta$ times the sum of the two maxima.
+\end{proof}
+
+Here is a subdivision used twice below. Given $0<\rho<1/20$, set $r=\rho R$. Partition the supported triangles by the square grid of side $r/5$, assigning each triangle by barycenter, with deterministic tie-breaking. Let $x_i$ be the centers of squares meeting $B(x,R/5)$ and let $w_i$ be the corresponding restrictions extended by zero. Write $m$ for the number of squares, bounded by $m_\rho$ independently of $x,R$. Then
+\[
+ \sum_i \norm{w_i}_2^2=\norm w_2^2,\qquad
+ \operatorname{supp} w_i\subset B(x_i,r/5)
+\]
+where the latter inclusion refers to barycenters. For $r\ge100d$ all the child disks $\overline B(x_i,r+3d)$ lie inside $B(x,R/3)$. Denote $\osc(x_i,r,w_i)$ by $M_i$. A parent extension is allowed for each child's frozen sample and a rim leaving the parent double disk also leaves each child double disk. For each extension take the triangle inequality in its own label space, bound each restricted norm by the corresponding child maximum, and then take the supremum. This gives
+\begin{equation}\label{eq:subdivide}
+ \osc(x,R,w)\le\sum_i M_i .
+\end{equation}
+In this comparison the parent sample includes the colors of all the child disks.
+
+Fix $\rho=1/40$. Choose $K$ sufficiently large and then $h,\delta$ sufficiently small that the event $G$ consisting of (i), (ii) and $N\le K$ has
+\[
+  \Prob(G^c)\le (2m_\rho)^{-1}
+\]
+for every $R\ge R_0$, with $R_0$ also large enough for the subdivision. For each prescribed cap $\sigma$ let $B_\sigma$ be the sum in \eqref{eq:bessel} before taking expectation, on that sphere. By Lemma~\ref{lem:fans}, on $G$ every contributing excursion has exactly the same weighted sum as an entire rim of one of these spheres. The equality uses the fact that weights vanish on the added faces and away from the core. Every contributing edge is on one of the excursions because the rim leaves the larger disk. Consequently
+\begin{equation}\label{eq:good}
+ \ind_G\,\osc(x,R,w)^2\le K^2\sum_\sigma B_\sigma .
+\end{equation}
+Indeed the norm of the vector of rim sums is at most the sum of the absolute values over at most $K$ excursions. This bound allows repeated use of the same cap. Taking expectations and using \eqref{eq:bessel} bounds the good part by $C_0\norm w_2^2$ for a fixed finite $C_0$.
+
+For the other part, $G^c$ is independent of the entire vector $(M_i)_i$ by the collar construction. Hence
+\[
+ \E[\ind_{G^c}\,\osc(x,R,w)^2]
+ \le m_\rho\Prob(G^c)\sum_i \E M_i^2
+ \le \tfrac12\sum_i \E M_i^2 .
+\]
+For $100d\le R\le R_0$ a uniform bound follows from Cauchy--Schwarz and the bounded number of supported triangles, each tagged at most once. Induction on successive scale intervals with ratio $1/\rho$ proves the squared estimate at every radius, with constant the larger of the initial bound and $2C_0$. This is where the supremum over extensions is useful. No small probability of a specific exterior connection pattern has been divided out.
+
+\section{Higher moments}
+
+We give the amplification argument since it also shows why large moments need no stronger half-plane estimates. Suppose the result holds at exponent $p/2$, where $p=4,8,16,\ldots$. We choose the subdivision ratio $\rho$ anew, depending on $p$. For $r=\rho R\ge 100d$ let $A_i$ be the event of an arm of either color from radius $2r$ to $R/2$ about $x_i$, with the same trimming convention. The witness annulus runs from $2r-d>r+3d$ to $R/2+d$ about $x_i$ and lies within the parent sample. Thus $A_i$ is determined outside the child disk, so it is independent of $M_i$. We may increase the minimum radius for this argument to ensure that
+\[
+ \Prob(A_i)\le C\rho^c .
+\]
+Every parent rim carrying a contribution from $w_i$ witnesses $A_i$. The reasoning of \eqref{eq:subdivide} now gives
+\[
+ \osc(x,R,w)\le\sum_i u_i,\qquad u_i=\ind_{A_i}M_i .
+\]
+Color the grid by the two integer coordinates modulo $20$. This gives $L=400$ classes, independent of $\rho$, and within each class the child disks are pairwise disjoint. In particular $M_i,M_j$ are independent there for distinct indices. We do not need the indicators for different indices to be independent.
+
+For any one class $J$,
+\[
+ \left(\sum_{i\in J} u_i\right)^p
+ \le 2^p\sum_{i\in J}u_i^p+
+       (2m_\rho^2)^p
+       \sum_{\substack{i<j\\i,j\in J}}(u_i u_j)^{p/2}.
+\]
+Indeed if the sum is at most twice the largest term the first bound suffices. Otherwise the second largest term exceeds the largest divided by $m_\rho$, so one product suffices. Applying convexity across classes, using the arm estimate for pure powers and dropping both indicators for mixed products, yields
+\begin{align*}
+ \E\osc(x,R,w)^p
+ &\le L^{p-1}2^p C\rho^c\sum_i \E M_i^p
+      + C_{p,\rho,T}\left(\sum_i \norm{w_i}_2^{p/2}\right)^2\\
+ &\le \tfrac12\sum_i \E M_i^p+C_{p,\rho,T}\norm w_2^p
+\end{align*}
+when $\rho$ is sufficiently small. In the first line independence within each class and the previously established $p/2$ estimate were used only in the mixed term. The second line uses $p/2\ge2$. Since $\sum_i\norm{w_i}_2^p\le\norm w_2^p$, the same induction on radii proves the $p$ estimate. The bound for all finite positive exponents follows by monotonicity of probability norms, completing the proof of Theorem~\ref{thm:max}.
+
+\section{Vanishing of the excess and the chart}
+
+In all scaling-limit statements in this section, test points, side vectors, rim locations and label diameters are measured on $T_\eps$ in the original coordinates, before applying $M_\mu$. We identify separately the stationary data taken at unit mesh.
+
+\subsection{Microscopic quantities}
+For a face $t$ with barycenter $z_t$ write $d_{t,j}$ for the side vector in the clockwise boundary orientation at the side crossed by the $j$th spoke. With the numbering of Section~2, set
+\[
+ p_t=\tfrac13\sum_{j=0}^2 d_{t,j}\omega^{-j},
+ \qquad q_t=\tfrac13\sum_{j=0}^2 d_{t,j}\omega^j .
+\]
+Thus $d_{t,j}=p_t\omega^j+q_t\omega^{-j}$. All quantities on the rescaled graph use the rescaled vectors. For real $f\in C_c^\infty(\C)$ put
+\begin{align*}
+ U_\lambda(f)&=\sum_t f(z_t)p_t Z_{t,\lambda},&
+ Q_\lambda(f)&=\sum_t f(z_t)q_t\overline{Z_{t,\lambda}},\\
+ V_\lambda(f)&=U_\lambda(f)+Q_\lambda(f),&
+ Q^\mu_\lambda(f)&=Q_\lambda(f)+\mu\overline{U_\lambda(f)} .
+\end{align*}
+In particular $Q^\mu_\lambda(f)=S_\lambda(w)$ for $w_t=f(z_t)(q_t+\mu\bar p_t)$. We keep the original test points and distances when forming $Q^\mu$. At unit mesh put $Q_\lambda(1)=\sum_t q_t\overline{Z_{t,\lambda}}$, a finite sum for each label.
+
+Take a half-open period parallelogram $F$ of area $|F|$. Let $b_\lambda$ be the average of the barycenters of the tagged triangles of $\lambda$ and $\ell_\lambda$ their diameter. Define at unit mesh
+\begin{align*}
+ (A_p,A_q,A_{pq})&=\frac{3}{4|F|}\sum_{z_t\in F}
+                      (|p_t|^2,|q_t|^2,p_tq_t),\\
+ (\Theta,\Theta_2)&=\frac1{|F|}\E\sum_{b_\lambda\in F}
+                      \big(|Q_\lambda(1)|^2,Q_\lambda(1)^2\big).
+\end{align*}
+The closed sums include isolated open edges. By \cite[Lemma 2.5 and Proposition 2.15]{I}, $A_p-A_q=\sqrt3$ and $\Theta\le A_q$, in particular both closed-sum intensities are absolutely integrable. Write
+\begin{equation}\label{eq:excess}
+ x(\mu)=A_q-\Theta+(A_p-\Theta)|\mu|^2+
+             2\operatorname{Re}\big(\bar\mu(A_{pq}+\Theta_2)\big).
+\end{equation}
+We will show that this quadratic has a zero in the unit disk. Its unique minimizer is then the parameter in Theorem~\ref{thm:main},
+\begin{equation}\label{eq:formula}
+ \boxed{\displaystyle \mu_T=-\frac{A_{pq}+\Theta_2}{A_p-\Theta}.}
+\end{equation}
+
+For reference, the exact small-label subtraction of \cite[Lemma 2.12]{III} gives, for every complex $\mu$ and real smooth compactly supported $f$,
+\begin{equation}\label{eq:energy}
+ \lim_{\beta\downarrow0}\limsup_{\eps\downarrow0}
+ \left|\E\sum_{\ell_\lambda\ge\beta}|Q^\mu_\lambda(f)|^2
+ -x(\mu)\int_{\C} f^2\,dA\right|=0 ,
+\end{equation}
+where $\ell_\lambda$ in this sum is measured at mesh $\eps$ and $dA$ is Euclidean area. In particular $x\ge0$ on all of $\C$. In this identity the total energy is given by orthogonality. The subtracted part uses that the sum of the directed side vectors of a closed rim vanishes, and the two sides of an isolated edge cancel. Thus on complete labels the transformed sum is $Q_\lambda(1)-\mu\overline{Q_\lambda(1)}$, which accounts for the plus sign before $\Theta_2$ in \eqref{eq:excess}.
+
+\subsection{From transport to convergence in mean square}
+
+Take a transport subsequence given by \cite[Theorem 3.9]{II}. Its constants $a,b\in\C$ obey
+\[
+ a\le0,\qquad a^2-a=|b|^2,\qquad
+ \mu=-b/(1-a),\quad |\mu|<1
+\]
+with $a$ real, by \cite[Proposition 2.8]{III}. For any $y\in\C$, $s>0$ and real $g\in C_c^\infty(B(y,s))$, along this common subsequence
+\begin{equation}\label{eq:weak}
+ \max_{P\not\subset B(y,4s)}
+ |Q_P(g)-a V_P(g)-b\overline{V_P(g)}|\longrightarrow0
+ \quad\text{in probability}.
+\end{equation}
+The empty maximum is zero. If $R_P(g)$ denotes the expression inside the modulus, then
+\[
+ Q^\mu_P(g)=R_P(g)-\mu\overline{R_P(g)}
+\]
+since $a-\mu\bar b=0$ and $b+\mu(1-a)=0$.
+
+\begin{proposition}\label{prop:l2}
+For every fixed $\beta>0$ and real $f\in C_c^\infty(\C)$, along this subsequence and with $\ell_\lambda$ measured at mesh $\eps$,
+\[
+ \E\sum_{\ell_\lambda\ge\beta}|Q^\mu_\lambda(f)|^2\longrightarrow0.
+\]
+\end{proposition}
+\begin{proof}
+Fix $0<s<\beta/100$ and take a finite smooth partition of $f$ into real functions $g$ supported in disks $B(y,s)$. It suffices by the triangle inequality to prove the claim for each such function. For small $\eps$, isolated edges have diameter at most $2d\eps<\beta$. A remaining label with $\ell_\lambda\ge\beta$ and a contributing tag must be a rim visiting $B(y,s+d\eps)$ and leaving $\overline B(y,12s)$. Indeed its tagged barycenters are within $d\eps$ of its edges and at least one is at distance $\ge\beta/2$ from $y$.
+
+Pass to unit mesh with $x=y/\eps$ and $R=6s/\eps$. Keep the weights from the scaled field, that is
+\[
+ w_t=\eps g(\eps z_t)(q_t+\mu\bar p_t)
+\]
+with unit mesh data on the right. They are supported in $B(x,R/5)$ and $\norm w_2^2=O_{T,g,s}(1)$ since the number of terms is $O_{T,s}(\eps^{-2})$. All contributing rims under consideration occur in \eqref{eq:max}, and each has an excursion through the core. Lemma~\ref{lem:count} makes their number tight. By \eqref{eq:weak} their largest absolute contribution tends to zero in probability. Consequently
+\[
+  Y_{\eps}=\sum_{\ell_\lambda\ge\beta}|Q^\mu_\lambda(g)|^2
+        \le N(x,R)\left(\max_{P\not\subset B(y,4s)}|Q^\mu_P(g)|\right)^2
+        \longrightarrow0\quad\text{in probability}.
+\]
+At the same time $Y_\eps\le\osc(x,R,w)^2$ almost surely. Theorem~\ref{thm:max} with $p=4$ gives a uniform second moment for $Y_\eps$, so its expectation tends to zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply \eqref{eq:energy} with a nonzero $f$. For each $\beta$ the full limsup of the absolute difference is at least $x(\mu)\int f^2\,dA$ by Proposition~\ref{prop:l2} along our subsequence. Sending $\beta$ to zero proves $x(\mu)=0$. The leading coefficient $A_p-\Theta$ is at least $\sqrt3$, and $x$ is nonnegative everywhere. Completing the square gives \eqref{eq:formula} and
+\[
+ x(\nu)=(A_p-\Theta)|\nu-\mu_T|^2\qquad(\nu\in\C).
+\]
+In particular $|\mu_T|<1$ and every transport subsequence gives this same parameter. Equivalently the minimum of $x(\nu)/(1-|\nu|^2)$ over the unit disk, denoted $c_T$ in \cite[Theorem 2.13]{III}, is zero. The full-sequence crossing result is exactly the zero-excess case of \cite[Corollary 2.14]{III}, and the last clause of \cite[Theorem 3.1]{III} gives the asserted interface, loop and quad limits in this fixed chart.
+\end{proof}
+
+\section{Scope}
+The estimate controls sums with deterministic coefficients, allowing the exterior coloring to vary after the local sample is seen. It gives no rate for the convergence in probability in \eqref{eq:weak}. The scaling-limit result concerns independent fair site colors on periodic triangulations. It leaves open the corresponding fixed-chart problem for general planar site models with critical probability different from one half.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Bef} V. Beffara, \emph{Is critical 2D percolation universal?},
+In and Out of Equilibrium 2, Progress in Probability \textbf{60} (2008), 31--58,
+\href{https://arxiv.org/abs/0708.3908}{arXiv:0708.3908}
+\bibitem{Mes} V. Beffara, \emph{Critical percolation on mesoscopic triangulations},
+2014, \href{https://arxiv.org/abs/1312.7159}{arXiv:1312.7159v2}
+\bibitem{Vor} OpenAI, \emph{Cardy's formula for critical Poisson--Voronoi percolation},
+preprint (2026), \href{https://github.com/openai/math/tree/main/preprints/Cardys-formula-for-critical-Poisson-Voronoi-percolation-September-23-2026}{GitHub preprint}
+\bibitem{I} D. Goel, \emph{Bollob\'as--Riordan's (2010) Crossing Conjecture Holds Without Symmetry for Site Percolation on All Periodic Planar Triangulations},
+v1 (2026), \href{https://doi.org/10.5281/zenodo.25639801}{doi:10.5281/zenodo.25639801}
+\bibitem{II} D. Goel, \emph{Two Constants Govern Subsequential Bulk Transport in Critical Site Percolation on Any Periodic Planar Triangulation},
+v1 (2026), \href{https://doi.org/10.5281/zenodo.25639837}{doi:10.5281/zenodo.25639837}
+\bibitem{III} D. Goel, \emph{Site Percolation Needs No Symmetry for Universal Critical Exponents on Periodic Planar Triangulations},
+v1 (2026), \href{https://doi.org/10.5281/zenodo.25641133}{doi:10.5281/zenodo.25641133}
+\end{thebibliography}
+\end{document}
